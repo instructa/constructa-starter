@@ -3,6 +3,7 @@ import {
   type EmailProvider,
   MailhogProvider,
   ResendProvider,
+  SequenzyProvider,
   SMTPProvider,
 } from './providers';
 
@@ -23,6 +24,13 @@ export function getEmailProvider(): EmailProvider {
         throw new Error('RESEND_API_KEY is required for Resend provider');
       }
       emailProvider = new ResendProvider(process.env.RESEND_API_KEY);
+      break;
+
+    case 'sequenzy':
+      if (!process.env.SEQUENZY_API_KEY) {
+        throw new Error('SEQUENZY_API_KEY is required for Sequenzy provider');
+      }
+      emailProvider = new SequenzyProvider(process.env.SEQUENZY_API_KEY);
       break;
 
     case 'smtp':
